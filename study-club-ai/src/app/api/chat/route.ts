@@ -185,7 +185,7 @@ export async function POST(req: Request) {
     };
 
     const completion = await groq.chat.completions.create(
-      requestPayload as unknown as Groq.Chat.ChatCompletionCreateParamsNonStreaming
+      requestPayload as never
     );
 
     const rawReply = completion.choices?.[0]?.message?.content || "";
