@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-[#fafafa] text-zinc-900 antialiased dark:bg-[#0d1017] dark:text-zinc-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.club-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.club-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.club-scrollbar::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-zinc-300/70 dark:bg-zinc-700/70;
+}
+
+.club-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-zinc-400/80 dark:bg-zinc-600/80;
+}
+
+@keyframes clubFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-club-fade-up {
+  animation: clubFadeUp 220ms ease-out forwards;
+}
