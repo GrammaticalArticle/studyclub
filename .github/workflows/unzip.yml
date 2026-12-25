@@ -1,0 +1,27 @@
+name: Auto Unzip
+on:
+  push:
+    paths:
+      - '**.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip and clean up
+        run: |
+          find . -name "*.zip" -exec sh -c 'unzip -o "$1" -d "${1%/*}" && rm "$1"' _ {} \;
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add .
+          git commit -m "Extract zip contents"
+          git push
